@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mejor canción de Ado</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 16px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 20px; text-align: center; }
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #38bdf8;
+      font-weight: bold;
+    }
+    button:hover { background: #0ea5e9; }
+    .admin {
+      margin-top: 15px;
+      padding-top: 10px;
+      border-top: 1px solid #334155;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: none;
+    }
+    .votes { font-size: 14px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>¿Cuál es la mejor canción de Ado?</h1><button onclick="alert('Gracias por votar 😄')">Usseewa</button>
+<button onclick="alert('Gracias por votar 😄')">New Genesis</button>
+<button onclick="alert('Gracias por votar 😄')">Odo</button>
+
+<div class="admin">
+  <h2>Modo admin (solo tú)</h2>
+  <input type="password" id="pass" placeholder="Contraseña" />
+  <button onclick="activarAdmin()">Entrar</button>
+
+  <div id="panel" style="display:none;">
+    <p>Puedes cambiar los votos manualmente:</p>
+    <button onclick="sumar('Usseewa')">+1 Usseewa</button>
+    <button onclick="sumar('New Genesis')">+1 New Genesis</button>
+    <button onclick="sumar('Odo')">+1 Odo</button>
+    <div class="votes" id="resultado"></div>
+  </div>
+</div>
+
+  </div>  <script>
+    const passwordCorrecta = "adofan"; // CAMBIA ESTA CONTRASEÑA
+
+    let votos = {
+      "Usseewa": 0,
+      "New Genesis": 0,
+      "Odo": 0
+    };
+
+    function activarAdmin() {
+      const pass = document.getElementById("pass").value;
+      if (pass === passwordCorrecta) {
+        document.getElementById("panel").style.display = "block";
+        mostrar();
+      } else {
+        alert("Contraseña incorrecta");
+      }
+    }
+
+    function sumar(cancion) {
+      votos[cancion]++;
+      mostrar();
+    }
+
+    function mostrar() {
+      document.getElementById("resultado").innerHTML =
+        `Usseewa: ${votos["Usseewa"]} votos<br>` +
+        `New Genesis: ${votos["New Genesis"]} votos<br>` +
+        `Odo: ${votos["Odo"]} votos`;
+    }
+  </script></body>
+</html>
